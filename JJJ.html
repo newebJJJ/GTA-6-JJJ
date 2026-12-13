@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#080612">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JJJ GTA 6">
+<meta name="description" content="منصة JJJ الشاملة لعالم GTA 6 وولاية ليونيدا — خريطة تفاعلية ورادار تكتيكي، استوديو أزياء جيسون ولوسيا، ترسانة الأسلحة والمركبات، وخزنة الأسرار والتروفيات. تطوير JJJ.">
+<title>JJJ — بوابة ليونيدا GTA 6 | تطوير JJJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070510;
+  --surface: #100c22;
+  --surface-2: #181332;
+  --surface-glass: rgba(16, 12, 34, 0.85);
+  --border: rgba(255, 255, 255, 0.09);
+  --pink: #ff2a85;
+  --cyan: #00f0ff;
+  --gold: #ffbe3d;
+  --purple: #9d4edd;
+  --green: #00e676;
+  --text: #f6f4ff;
+  --muted: #9e97be;
+  --grad-vice: linear-gradient(135deg, #ff2a85 0%, #ff7b54 50%, #ffbe3d 100%);
+  --grad-neon: linear-gradient(135deg, #00f0ff 0%, #9d4edd 50%, #ff2a85 100%);
+  --shadow-neon: 0 12px 35px rgba(255, 42, 133, 0.22);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 42, 133, 0.16), transparent 36%),
+    radial-gradient(circle at 88% 15%, rgba(0, 240, 255, 0.13), transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(157, 78, 221, 0.12), transparent 45%);
+}
+
+/* Custom Vice City JJJ Logo */
+.jjj-logo {
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  letter-spacing: 2px;
+  background: linear-gradient(180deg, #fff3a1 0%, #ffbe3d 32%, #ff2a85 75%, #d90467 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(2px 3px 0px #00f0ff) drop-shadow(0 0 14px rgba(255, 42, 133, 0.65));
+  display: inline-block;
+  transform: rotate(-4deg);
+  user-select: none;
+  line-height: 1.1;
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+}
+.topbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.brand .jjj-logo { font-size: 2rem; }
+.brand-meta { display: flex; flex-direction: column; }
+.brand-title { font-weight: 900; font-size: 1rem; color: #fff; line-height: 1.2; }
+.brand-sub { font-size: 0.74rem; color: var(--cyan); font-weight: 700; }
+
+.search-wrap {
+  flex: 1;
+  min-width: 240px;
+  max-width: 460px;
+  position: relative;
+}
+.search-input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 10px 42px 10px 14px;
+  border-radius: 99px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: 0.2s;
+}
+.search-input:focus {
+  border-color: var(--cyan);
+  background: rgba(0, 240, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14);
+}
+.search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pill-stat {
+  background: rgba(255, 42, 133, 0.14);
+  border: 1px solid rgba(255, 42, 133, 0.35);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-icon {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 8px 13px;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-icon:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+
+/* Navigation Tabs */
+.nav-bar {
+  max-width: 1360px;
+  margin: 14px auto 0;
+  padding: 0 18px;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+.tab-btn:hover { color: #fff; border-color: rgba(255,255,255,0.22); }
+.tab-btn.active {
+  background: var(--grad-vice);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--shadow-neon);
+}
+
+/* Container & Sections */
+.container {
+  max-width: 1360px;
+  margin: 16px auto 60px;
+  padding: 0 18px;
+}
+.section { display: none; animation: fadeIn 0.25s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(125deg, rgba(255, 42, 133, 0.2), rgba(16, 12, 34, 0.94) 55%, rgba(0, 240, 255, 0.16));
+  border: 1px solid rgba(255, 42, 133, 0.3);
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+.hero-content { max-width: 720px; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 240, 255, 0.14);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--cyan);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.hero h1 { font-size: 1.65rem; font-weight: 900; line-height: 1.3; margin-bottom: 8px; }
+.hero p { color: var(--muted); font-size: 0.94rem; line-height: 1.65; }
+.hero-logo-box {
+  text-align: center;
+  padding: 14px 28px;
+  background: rgba(7, 5, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+.hero-logo-box .jjj-logo { font-size: 3.3rem; }
+.hero-logo-box span { display: block; font-size: 0.8rem; color: var(--gold); font-weight: 800; margin-top: 4px; }
+
+/* Quick Stats Grid */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.stat-card strong { font-size: 1.35rem; font-weight: 900; color: var(--cyan); display: block; }
+.stat-card span { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+
+/* Map Section */
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+.chip-group { display: flex; gap: 7px; flex-wrap: wrap; }
+.chip {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.chip:hover, .chip.active {
+  background: rgba(0, 240, 255, 0.16);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.map-stage {
+  position: relative;
+  width: 100%;
+  height: 580px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  background: #090c1a;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+}
+.map-stage.fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  border-radius: 0;
+}
+.map-iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* Vector Tactical Radar */
+.radar-view {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: radial-gradient(circle at center, #111b36 0%, #060914 100%);
+  overflow: hidden;
+}
+.radar-view.active { display: block; }
+.radar-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.radar-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(16, 12, 34, 0.92);
+  border: 1.5px solid var(--pink);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 0 15px rgba(255, 42, 133, 0.45);
+  transition: 0.2s;
+  z-index: 5;
+}
+.radar-pin:hover { transform: translate(-50%, -50%) scale(1.12); border-color: var(--cyan); z-index: 10; }
+.radar-pin.weapon { border-color: var(--gold); }
+.radar-pin.secret { border-color: var(--cyan); }
+.radar-info-card {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  left: 16px;
+  max-width: 440px;
+  background: rgba(12, 9, 28, 0.95);
+  border: 1px solid var(--cyan);
+  border-radius: 16px;
+  padding: 14px 16px;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+
+/* Cards Grid */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 42, 133, 0.45);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+}
+.outfit-art {
+  height: 195px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.outfit-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(7, 5, 16, 0.82);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.outfit-price {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: var(--green);
+  color: #051b0e;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 0.85rem;
+}
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.card-title { font-size: 1.08rem; font-weight: 900; color: #fff; }
+.card-meta { font-size: 0.8rem; color: var(--cyan); font-weight: 700; }
+.pieces-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.84rem; color: var(--muted); }
+.pieces-list li::before { content: "• "; color: var(--pink); font-weight: 900; }
+.card-actions { margin-top: auto; display: flex; gap: 8px; padding-top: 8px; }
+.btn-primary {
+  flex: 1;
+  background: var(--grad-vice);
+  border: none;
+  color: #fff;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-primary:hover { opacity: 0.92; transform: scale(0.99); }
+.btn-secondary {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.btn-secondary.saved { border-color: var(--green); color: var(--green); background: rgba(0, 230, 118, 0.1); }
+
+/* Stat Bars for Arsenal */
+.stat-bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+.stat-bar-label { width: 72px; color: var(--muted); font-weight: 700; }
+.stat-bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+.stat-bar-fill { height: 100%; background: var(--grad-neon); border-radius: 99px; }
+
+/* Secrets & Trophy List */
+.secret-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.code-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px dashed var(--cyan);
+  color: var(--cyan);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.trophy-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.trophy-item.done { border-color: rgba(0, 230, 118, 0.45); background: rgba(0, 230, 118, 0.06); }
+.check-box {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 2px solid var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.trophy-item.done .check-box { background: var(--green); border-color: var(--green); color: #041d0f; }
+
+/* Custom Outfit Studio Modal */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 3, 12, 0.84);
+  backdrop-filter: blur(8px);
+  z-index: 5000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--surface);
+  border: 1px solid rgba(255, 42, 133, 0.4);
+  border-radius: 24px;
+  max-width: 520px;
+  width: 100%;
+  padding: 22px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+}
+.form-row { margin-bottom: 12px; }
+.form-row label { display: block; font-size: 0.84rem; font-weight: 800; margin-bottom: 5px; color: var(--cyan); }
+.form-select, .form-input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  background: rgba(16, 12, 34, 0.96);
+  border: 1px solid var(--cyan);
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  z-index: 99999;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  background: rgba(10, 7, 24, 0.9);
+  padding: 28px 18px;
+  text-align: center;
+}
+.footer .jjj-logo { font-size: 2.2rem; margin-bottom: 6px; }
+.footer p { color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.3rem; }
+  .map-stage { height: 440px; }
+  .brand .jjj-logo { font-size: 1.65rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Navigation Header -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="brand" onclick="switchTab('map'); return false;">
+      <span class="jjj-logo">JJJ</span>
+      <div class="brand-meta">
+        <span class="brand-title">بوابة ليونيدا — GTA 6</span>
+        <span class="brand-sub">تطوير JJJ • الإصدار الشامل 2026</span>
+      </div>
+    </a>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="globalSearch" class="search-input" placeholder="ابحث عن طقم، سلاح نادر، كود سري، أو موقع في ليونيدا..." oninput="handleGlobalSearch(this.value)">
+    </div>
+
+    <div class="header-actions">
+      <div class="pill-stat" title="نسبة التختيم المحفوظة">🏆 <span id="headerProgress">0%</span></div>
+      <button class="btn-icon" onclick="openBuilderModal()">✨ صمّم طقمك</button>
+      <button class="btn-icon" onclick="sharePlatform()">📤 مشاركة</button>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation Tabs -->
+<nav class="nav-bar">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="map" onclick="switchTab('map')">🗺️ خريطة ليونيدا والرادار</button>
+    <button class="tab-btn" data-tab="outfits" onclick="switchTab('outfits')">👔 أزياء جيسون ولوسيا (16)</button>
+    <button class="tab-btn" data-tab="arsenal" onclick="switchTab('arsenal')">🔫 الأسلحة النادرة والمركبات</button>
+    <button class="tab-btn" data-tab="secrets" onclick="switchTab('secrets')">🔐 الأسرار والأكواد والتروفيات</button>
+    <button class="tab-btn" data-tab="wardrobe" onclick="switchTab('wardrobe')">🎒 خزانتي وعلاماتي (<span id="savedCountBadge">0</span>)</button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">⚡ منصة فائقة السرعة • حفظ تلقائي للتقدم</div>
+      <h1>دليلك الكامل لولاية ليونيدا ومدينة فايس سيتي</h1>
+      <p>استكشف الخريطة التفاعلية والرادار التكتيكي، انسق أفخم أطقم جيسون ولوسيا، واكتشف إحداثيات الأسلحة النادرة وأكواد الأسرار المغلقة في مكان واحد سريع وسلس.</p>
+    </div>
+    <div class="hero-logo-box">
+      <div class="jjj-logo">JJJ</div>
+      <span>تطوير JJJ الحصري</span>
+    </div>
+  </section>
+
+  <!-- Quick Stats -->
+  <div class="stats-row">
+    <div class="stat-card"><div><strong>16</strong><span>طقم منسق بالأسعار</span></div><span>🧥</span></div>
+    <div class="stat-card"><div><strong>12</strong><span>موقع وسر تكتيكي</span></div><span>📍</span></div>
+    <div class="stat-card"><div><strong>10</strong><span>أسلحة ومركبات نادرة</span></div><span>🏎️</span></div>
+    <div class="stat-card"><div><strong id="wardrobeStat">0</strong><span>محفوظ في خزانتك</span></div><span>💾</span></div>
+  </div>
+
+  <!-- TAB 1: Interactive Map & Tactical Radar -->
+  <section id="sec-map" class="section active">
+    <div class="map-toolbar">
+      <div class="chip-group">
+        <button class="chip active" id="btnLiveMap" onclick="setMapMode('live')">🌐 الخريطة التفاعلية الكاملة</button>
+        <button class="chip" id="btnRadarMap" onclick="setMapMode('radar')">📡 الرادار التكتيكي السريع (بدون إنترنت)</button>
+      </div>
+      <div class="chip-group" id="radarFilters">
+        <button class="chip active" onclick="filterRadar('all', this)">الكل</button>
+        <button class="chip" onclick="filterRadar('secret', this)">🔐 أسرار وأكواد</button>
+        <button class="chip" onclick="filterRadar('weapon', this)">🔫 أسلحة نادرة</button>
+        <button class="chip" onclick="filterRadar('heist', this)">💰 بنوك وسطوات</button>
+      </div>
+      <button class="btn-icon" onclick="toggleMapFullscreen()">⛶ ملء الشاشة</button>
+    </div>
+
+    <div class="map-stage" id="mapStage">
+      <iframe id="leonidaIframe" class="map-iframe" src="https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light" loading="lazy" allowfullscreen></iframe>
+
+      <!-- Fast Offline Vector Radar -->
+      <div id="radarView" class="radar-view">
+        <div class="radar-grid"></div>
+        <div id="radarPinsContainer"></div>
+        <div class="radar-info-card" id="radarInfoCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong id="radarPinTitle" style="color:var(--cyan);font-size:1rem;">اختر أي نقطة على الرادار التكتيكي</strong>
+            <button class="btn-secondary" style="padding:4px 10px;font-size:0.75rem;" id="radarSavePinBtn" onclick="saveCurrentRadarPin()">📌 حفظ العلامة</button>
+          </div>
+          <p id="radarPinDesc" style="font-size:0.84rem;color:var(--muted);">اضغط على أي دبوس ملون لاستعراض الإحداثيات السرية، الأكواد، ونوع الغنيمة المتوفرة في الموقع.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Outfits Studio -->
+  <section id="sec-outfits" class="section">
+    <div class="map-toolbar">
+      <div class="chip-group">
+        <button class="chip active" onclick="filterOutfits('all', this)">الكل (16)</button>
+        <button class="chip" onclick="filterOutfits('جيسون', this)">🕶️ جيسون (Jason)</button>
+        <button class="chip" onclick="filterOutfits('لوسيا', this)">💄 لوسيا (Lucia)</button>
+        <button class="chip" onclick="filterOutfits('ثنائي', this)">🔥 أطقم ثنائية</button>
+        <button class="chip" onclick="filterOutfits('رسمي', this)">🥂 فخم / سطو</button>
+      </div>
+      <button class="btn-primary" style="flex:0 0 auto;" onclick="openBuilderModal()">+ إنشاء طقم مخصص</button>
+    </div>
+    <div class="grid-cards" id="outfitsGrid"></div>
+  </section>
+
+  <!-- TAB 3: Rare Weapons & Vehicles -->
+  <section id="sec-arsenal" class="section">
+    <div class="map-toolbar">
+      <div class="chip-group">
+        <button class="chip active" onclick="filterArsenal('all', this)">الكل</button>
+        <button class="chip" onclick="filterArsenal('weapon', this)">🔫 أسلحة نادرة</button>
+        <button class="chip" onclick="filterArsenal('vehicle', this)">🏎️ مركبات أسطورية</button>
+      </div>
+      <span style="font-size:0.82rem;color:var(--gold);font-weight:700;">مواقع مضمونة داخل ولاية ليونيدا</span>
+    </div>
+    <div class="grid-cards" id="arsenalGrid"></div>
+  </section>
+
+  <!-- TAB 4: Secrets, Codes & 100% Trophies -->
+  <section id="sec-secrets" class="section">
+    <h2 style="font-size:1.25rem;margin-bottom:12px;color:var(--cyan);">🔐 خزنة الأسرار والأكواد السرية (اضغط للنسخ)</h2>
+    <div class="grid-cards" id="secretsGrid" style="margin-bottom:28px;"></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+      <h2 style="font-size:1.25rem;color:var(--gold);">🏆 قائمة التروفيات ومتتبع التختيم 100%</h2>
+      <span class="pill-stat">الإنجاز الحالي: <span id="trophyProgressText">0 / 10</span></span>
+    </div>
+    <div id="trophiesList"></div>
+  </section>
+
+  <!-- TAB 5: Saved Wardrobe & Pinned Locations -->
+  <section id="sec-wardrobe" class="section">
+    <h2 style="font-size:1.2rem;margin-bottom:12px;color:var(--pink);">👔 أطقمي المحفوظة في الخزانة</h2>
+    <div class="grid-cards" id="savedOutfitsGrid" style="margin-bottom:26px;"></div>
+
+    <h2 style="font-size:1.2rem;margin-bottom:12px;color:var(--cyan);">📌 إحداثياتي وعلاماتي المحفوظة</h2>
+    <div class="grid-cards" id="savedPinsGrid"></div>
+  </section>
+</main>
+
+<!-- Custom Outfit Builder Modal -->
+<div class="modal-backdrop" id="builderModal" onclick="if(event.target===this) closeBuilderModal()">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3 style="font-size:1.15rem;font-weight:900;">✨ منسق الأطقم المخصص — JJJ</h3>
+      <button class="btn-icon" onclick="closeBuilderModal()">✕</button>
+    </div>
+    <div class="form-row">
+      <label>اسم الطقم</label>
+      <input type="text" id="customName" class="form-input" placeholder="مثال: زعيم أوشن درايف">
+    </div>
+    <div class="form-row">
+      <label>الشخصية</label>
+      <select id="customChar" class="form-select">
+        <option value="جيسون">جيسون (Jason)</option>
+        <option value="لوسيا">لوسيا (Lucia)</option>
+        <option value="ثنائي">طقم ثنائي مشترك</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>القطعة العلوية (المتجر)</label>
+      <select id="customTop" class="form-select" onchange="calcCustomTotal()">
+        <option value="قميص حريري استوائي — Ferruccio Tucci|1450">قميص حريري استوائي — Ferruccio Tucci ($1,450)</option>
+        <option value="جاكيت جلدي أسود — Stock 305|2200">جاكيت جلدي أسود — Stock 305 ($2,200)</option>
+        <option value="بدلة سهرة نيون — Nola|4800">بدلة سهرة نيون — Nola ($4,800)</option>
+        <option value="تيشيرت رياضي واسع — Vice Threads|420">تيشيرت رياضي واسع — Vice Threads ($420)</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>البنطال / التنورة</label>
+      <select id="customBottom" class="form-select" onchange="calcCustomTotal()">
+        <option value="بنطال قماشي أبيض — Ferruccio Tucci|950">بنطال قماشي أبيض — Ferruccio Tucci ($950)</option>
+        <option value="جينز ممزق داكن — Stock 305|680">جينز ممزق داكن — Stock 305 ($680)</option>
+        <option value="بنطال تكتيكي للمهمات — Ammu-Nation|1100">بنطال تكتيكي للمهمات — Ammu-Nation ($1,100)</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>الإكسسوارات والحذاء</label>
+      <select id="customAcc" class="form-select" onchange="calcCustomTotal()">
+        <option value="ساعة ذهبية + نظارة طيار — Bob Mulét|3200">ساعة ذهبية + نظارة طيار — Bob Mulét ($3,200)</option>
+        <option value="حذاء سنيكرز نيون + سلسلة فضة — Vice Threads|890">حذاء سنيكرز نيون + سلسلة فضة — Vice Threads ($890)</option>
+        <option value="قناع تكتيكي + قفازات جلد — Stock 305|540">قناع تكتيكي + قفازات جلد — Stock 305 ($540)</option>
+      </select>
+    </div>
+    <div style="background:rgba(0,240,255,0.08);border:1px solid var(--cyan);padding:12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin:14px 0;">
+      <span style="font-weight:800;">التكلفة الإجمالية داخل اللعبة:</span>
+      <strong id="customTotalDisplay" style="color:var(--green);font-size:1.2rem;">$5,600</strong>
+    </div>
+    <button class="btn-primary" style="width:100%;padding:12px;font-size:0.95rem;" onclick="saveCustomOutfit()">💾 حفظ الطقم في خزانتي</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ تم النسخ بنجاح</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="jjj-logo">JJJ</div>
+  <p>جميع الحقوق محفوظة • تصميم وبرمجة وتطوير <strong>JJJ</strong> لعشاق عالم GTA 6 وليونيدا</p>
+</footer>
+
+<script>
+// Core Datasets
+const OUTFITS_DATA = [
+  { id: 'o1', name: 'ملك أوشن درايف', char: 'جيسون', style: 'فخم', store: 'Ferruccio Tucci', price: '$4,250', colors: ['#ff2a85', '#ffbe3d'], pieces: ['قميص حريري مطبع بألوان الغروب', 'بنطال كتان أبيض ناصع', 'نظارة شمسية بإطار ذهبي', 'حذاء لوفر إيطالي جلد'], code: 'JJJ-J01' },
+  { id: 'o2', name: 'أميرة فايس بيتش', char: 'لوسيا', style: 'فخم', store: 'Nola Boutique', price: '$5,100', colors: ['#00f0ff', '#ff2a85'], pieces: ['فستان سهرة نيون قصير', 'حقيبة يد مرصعة بالكريستال', 'كعب عالي فضي لامع', 'أقراط ذهبية دائرية'], code: 'JJJ-L01' },
+  { id: 'o3', name: 'سطو البنك المركزي', char: 'ثنائي', style: 'رسمي', store: 'Stock 305', price: '$6,800', colors: ['#1f2937', '#ef4444'], pieces: ['بدلة تكتيكية سوداء مضادة للرصاص', 'قناع تزلج نيون مزدوج', 'قفازات جلدية سوداء', 'حقيبة غنائم كبيرة'], code: 'JJJ-D01' },
+  { id: 'o4', name: 'شبح المستنقعات (Grassrivers)', char: 'جيسون', style: 'كاجوال', store: 'Bayou Surplus', price: '$1,450', colors: ['#10b981', '#064e3b'], pieces: ['سترة صيد مموهة مقاومة للماء', 'بنطال كارغو متعدد الجيوب', 'قبعة بيسبول قديمة', 'حذاء بوت عسكري'], code: 'JJJ-J02' },
+  { id: 'o5', name: 'ملكة سباقات الليل', char: 'لوسيا', style: 'كاجوال', store: 'Vice Threads', price: '$2,350', colors: ['#9d4edd', '#00f0ff'], pieces: ['جاكيت سباقات جلدي بنفسجي', 'توب رياضي أسود', 'بنطال جينز ضيق ممزق', 'حذاء سنيكرز مضيء'], code: 'JJJ-L02' },
+  { id: 'o6', name: 'بوني وكلايد 2026', char: 'ثنائي', style: 'رسمي', store: 'Ferruccio Tucci', price: '$8,900', colors: ['#ffbe3d', '#111827'], pieces: ['بدلة رسمية سوداء بالكامل لجيسون', 'فستان مخملي أحمر داكن للوسيا', 'ساعات يد فاخرة متطابقة', 'نظارات داكنة كلاسيكية'], code: 'JJJ-D02' },
+  { id: 'o7', name: 'سائق التهريب السريع', char: 'جيسون', style: 'كاجوال', store: 'Stock 305', price: '$1,980', colors: ['#f97316', '#1e293b'], pieces: ['جاكيت بومبر برتقالي داكن', 'تيشيرت أبيض قطني', 'جينز أزرق كلاسيكي', 'ساعة كرونوغراف رياضية'], code: 'JJJ-J03' },
+  { id: 'o8', name: 'سيدة نادي ماليبو', char: 'لوسيا', style: 'فخم', store: 'Nola Boutique', price: '$6,400', colors: ['#ec4899', '#8b5cf6'], pieces: ['جمبسوت سهرة وردي معدني', 'عقد ألماس فاخر', 'حذاء بكعب شفاف', 'تسريحة شعر مموجة من Bob Mulét'], code: 'JJJ-L03' },
+  { id: 'o9', name: 'عصابة بورت غيلهورن', char: 'جيسون', style: 'كاجوال', store: 'Port Workwear', price: '$1,120', colors: ['#3b82f6', '#1e3a8a'], pieces: ['قميص جينز بدون أكمام', 'وشم ذراع كامل ظاهر', 'شورت جينز رمادي', 'حذاء سنيكرز أبيض'], code: 'JJJ-J04' },
+  { id: 'o10', name: 'إطلالة اليخت الفاخر', char: 'لوسيا', style: 'فخم', store: 'Ferruccio Tucci', price: '$4,750', colors: ['#06b6d4', '#fbbf24'], pieces: ['طقم صيفي أبيض وذهبي', 'قبعة شمس عريضة الحواف', 'نظارة شمسية كبيرة', 'صندل جلدي ذهبي'], code: 'JJJ-L04' },
+  { id: 'o11', name: 'عملية الميناء الليلية', char: 'ثنائي', style: 'رسمي', store: 'Ammu-Nation & 305', price: '$5,300', colors: ['#0f172a', '#00f0ff'], pieces: ['نظارات رؤية ليلية تكتيكية', 'سترات خفيفة داكنة', 'أحزمة ذخيرة مخفية', 'أحذية جري صامتة'], code: 'JJJ-D03' },
+  { id: 'o12', name: 'كلاسيك الثمانينات (تومي)', char: 'جيسون', style: 'فخم', store: 'Vice Heritage', price: '$3,600', colors: ['#00f0ff', '#3b82f6'], pieces: ['قميص هاواي أزرق سماوي بنقشة نخيل', 'بنطال جينز فاتح', 'ساعة ذهبية كلاسيكية', 'حذاء رياضي أبيض'], code: 'JJJ-J05' },
+  { id: 'o13', name: 'نجمة شوارع ليتل هايتي', char: 'لوسيا', style: 'كاجوال', store: 'Vice Threads', price: '$1,690', colors: ['#f59e0b', '#ef4444'], pieces: ['هودي قصير بألوان استوائية', 'بنطال كارجو بيج', 'حلقات أذن ذهبية كبيرة', 'حذاء رياضي مرتفع'], code: 'JJJ-L05' },
+  { id: 'o14', name: 'زعيم المافيا في ستارفيش', char: 'جيسون', style: 'رسمي', store: 'Ferruccio Tucci', price: '$9,500', colors: ['#eab308', '#09090b'], pieces: ['بدلة إيطالية مقلمة', 'قميص أسود مفتوح الياقة', 'سلسلة ذهب عيار 24', 'حذاء جلد تمساح'], code: 'JJJ-J06' },
+  { id: 'o15', name: 'مطاردة الجزر (Leonida Keys)', char: 'لوسيا', style: 'كاجوال', store: 'Keys Surf Shop', price: '$1,320', colors: ['#14b8a6', '#f43f5e'], pieces: ['قميص بحري خفيف مربوط', 'شورت دينيم أزرق', 'نظارة شمسية ملونة', 'سوار خرز يدوي'], code: 'JJJ-L06' },
+  { id: 'o16', name: 'أساطير ليونيدا (VIP)', char: 'ثنائي', style: 'فخم', store: 'Nola & Tucci', price: '$12,000', colors: ['#ff2a85', '#00f0ff'], pieces: ['أطقم سهرة نيون حصرية لكبار الشخصيات', 'سيارة رياضية مطابقة من الوكالة', 'إكسسوارات ماسية كاملة', 'فتح ميزة خصم 15% في المتاجر'], code: 'JJJ-D04' }
+];
+
+const RADAR_PINS = [
+  { id: 'p1', type: 'secret', title: 'مخبأ IAA السري (كود 085355)', desc: 'يقع أسفل مبنى المخابرات في وسط فايس سيتي. استخدم الكود 085355 لفتح الباب الفولاذي والحصول على ملفات سرية وسلاح متطور.', x: 56, y: 48 },
+  { id: 'p2', type: 'secret', title: 'جزيرة Sharktooth (أكواد 010317 | 2975)', desc: 'جزيرة معزولة جنوب شرق ليونيدا. أدخل الكود 010317 للبوابة الخارجية و2975 للخزنة الداخلية.', x: 78, y: 74 },
+  { id: 'p3', type: 'weapon', title: 'قاذف البلازما التجريبي', desc: 'موجود داخل حاوية عسكرية محروسة في قاعدة ليونيدا الجوية شمال الخريطة.', x: 42, y: 22 },
+  { id: 'p4', type: 'weapon', title: 'مسدس الذهب النادر (El Dorado)', desc: 'مخبأ داخل حطام سفينة غارقة قبالة سواحل Leonida Keys جنوباً.', x: 34, y: 84 },
+  { id: 'p5', type: 'heist', title: 'بنك Maze المركزي — فايس سيتي', desc: 'أكبر عملية سطو في اللعبة بعائد يصل إلى 4.5 مليون دولار عند التخطيط الصحيح.', x: 62, y: 42 },
+  { id: 'p6', type: 'secret', title: 'لغز سفينة الأشباح في المستنقعات', desc: 'تظهر الساعة 02:00 فجراً في منطقة Grassrivers وتمنحك خريطة كنز نادرة.', x: 31, y: 54 },
+  { id: 'p7', type: 'weapon', title: 'بندقية القنص الحرارية Mk II', desc: 'أعلى برج الاتصالات في جبل Kalaga شمال غرب ليونيدا.', x: 24, y: 26 },
+  { id: 'p8', type: 'heist', title: 'كازينو Starfish Island VIP', desc: 'مهمة تسلل بملابس رسمية لسرقة خزنة المجوهرات الخاصة.', x: 68, y: 52 }
+];
+
+const ARSENAL_DATA = [
+  { id: 'a1', cat: 'weapon', name: 'مسدس الذهب النادر (El Dorado)', loc: 'حطام السفينة — Leonida Keys', perk: 'ضرر مضاعف وطلقات ذهبية نادرة', stats: { الضرر: 95, الدقة: 88, المدى: 70 } },
+  { id: 'a2', cat: 'weapon', name: 'بندقية القنص الحرارية Mk II', loc: 'برج جبل Kalaga', perk: 'منظار حراري يكشف الأعداء خلف الجدران', stats: { الضرر: 98, الدقة: 100, المدى: 96 } },
+  { id: 'a3', cat: 'weapon', name: 'رشاش فايس التكتيكي (Vice SMG)', loc: 'مخبأ IAA السري (كود 085355)', perk: 'كاتم صوت مدمج ومعدل إطلاق خارق', stats: { الضرر: 78, الدقة: 84, المدى: 65 } },
+  { id: 'a4', cat: 'weapon', name: 'قاذف البلازما التجريبي', loc: 'القاعدة الجوية الشمالية', perk: 'يعطل المركبات المدرعة بضربة واحدة', stats: { الضرر: 100, الدقة: 80, المدى: 85 } },
+  { id: 'a5', cat: 'vehicle', name: 'Pegassi Torero XO 2026', loc: 'معرض سيارات أوشن درايف', perk: 'أعلى سرعة قصوى على الطرق السريعة في ليونيدا', stats: { السرعة: 99, التسارع: 96, التحكم: 92 } },
+  { id: 'a6', cat: 'vehicle', name: 'Grotti Cheetah Classic Neon', loc: 'مهمة سباقات الليل السرية', perk: 'إضاءة نيون سفلية حصرية وتوازن مثالي', stats: { السرعة: 94, التسارع: 93, التحكم: 95 } },
+  { id: 'a7', cat: 'vehicle', name: 'مروحية الهجوم الشبحية (Stealth)', loc: 'مهبط جزيرة Sharktooth', perk: 'تختفي من الرادار أثناء التحليق المنخفض', stats: { السرعة: 89, التسارع: 85, التحكم: 91 } },
+  { id: 'a8', cat: 'vehicle', name: 'قارب التهريب السريع (Vice Jet)', loc: 'مارينا فايس بيتش', perk: 'أسرع قارب لمطاردات الجزر والمستنقعات', stats: { السرعة: 92, التسارع: 94, التحكم: 87 } }
+];
+
+const SECRETS_DATA = [
+  { title: 'كود مخبأ المخابرات IAA السري', loc: 'وسط مدينة فايس سيتي — الطابق السفلي', code: '085355', reward: 'يفتح غرفة الأسلحة السرية وملفات التحقيق الكاملة.' },
+  { title: 'أكواد جزيرة Sharktooth المغلقة', loc: 'أقصى جنوب شرق خريطة ليونيدا', code: '010317 | 2975', reward: 'الكود الأول للبوابة الخارجية والثاني لخزنة السبائك الذهبية.' },
+  { title: 'مكافآت مشروع Project Rumba', loc: 'منطقة بورت غيلهورن الصناعية', code: 'RUMBA-774', reward: 'فتح طلاء سيارات حصري وملابس VIP مجانية.' },
+  { title: 'إحداثيات سفينة الأشباح الليلية', loc: 'مستنقعات Grassrivers (02:00 AM)', code: 'X: 1420 | Y: -890', reward: 'خريطة الكنز المفقود بقيمة $250,000.' }
+];
+
+const TROPHIES_DATA = [
+  { id: 't1', title: 'مرحباً بك في ليونيدا', desc: 'أكمل المهمة الافتتاحية لجيسون ولوسيا في فايس سيتي.' },
+  { id: 't2', title: 'أسطورة الأناقة (JJJ Style)', desc: 'اشترِ 10 أطقم مختلفة من متاجر Ferruccio Tucci وNola.' },
+  { id: 't3', title: 'كاسر الشفرات', desc: 'افتح مخبأ IAA السري وخزنة جزيرة Sharktooth.' },
+  { id: 't4', title: 'جامع الأسلحة النادرة', desc: 'اعثر على جميع الأسلحة الأسطورية المخفية في الخريطة.' },
+  { id: 't5', title: 'ملك سباقات أوشن درايف', desc: 'فُز بجميع سباقات الشوارع الليلية في فايس بيتش.' },
+  { id: 't6', title: 'السطو المثالي', desc: 'أنهِ سرقة بنك Maze المركزي دون إثارة الإنذار.' },
+  { id: 't7', title: 'مستكشف المستنقعات', desc: 'اكتشف جميع الأسرار الـ 15 في منطقة Grassrivers.' },
+  { id: 't8', title: 'مليونير فايس سيتي', desc: 'اجمع ثروة تتجاوز 10,000,000$ في حسابك المشترك.' },
+  { id: 't9', title: 'صائد الكنوز البحرية', desc: 'استخرج جميع الصناديق الغارقة حول Leonida Keys.' },
+  { id: 't10', title: 'البلاتينيوم: سيد ليونيدا 100%', desc: 'أكمل جميع المهام الرئيسية والجانبية والتحديات بنسبة 100%.' }
+];
+
+// LocalStorage State
+let state = {
+  savedOutfits: JSON.parse(localStorage.getItem('jjj_gta6_outfits') || '[]'),
+  customOutfits: JSON.parse(localStorage.getItem('jjj_gta6_custom_outfits') || '[]'),
+  savedPins: JSON.parse(localStorage.getItem('jjj_gta6_pins') || '[]'),
+  trophies: JSON.parse(localStorage.getItem('jjj_gta6_trophies') || '[]'),
+  selectedRadarPin: null
+};
+
+function persist() {
+  localStorage.setItem('jjj_gta6_outfits', JSON.stringify(state.savedOutfits));
+  localStorage.setItem('jjj_gta6_custom_outfits', JSON.stringify(state.customOutfits));
+  localStorage.setItem('jjj_gta6_pins', JSON.stringify(state.savedPins));
+  localStorage.setItem('jjj_gta6_trophies', JSON.stringify(state.trophies));
+  updateCounters();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function copyText(txt, label) {
+  navigator.clipboard?.writeText(txt);
+  showToast(`✅ تم نسخ ${label || txt}`);
+}
+
+// Navigation
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + tabId).classList.add('active');
+  if (tabId === 'wardrobe') renderWardrobe();
+}
+
+// Map & Radar Controls
+function setMapMode(mode) {
+  const liveBtn = document.getElementById('btnLiveMap');
+  const radarBtn = document.getElementById('btnRadarMap');
+  const iframe = document.getElementById('leonidaIframe');
+  const radar = document.getElementById('radarView');
+  if (mode === 'live') {
+    liveBtn.classList.add('active');
+    radarBtn.classList.remove('active');
+    iframe.style.display = 'block';
+    radar.classList.remove('active');
+  } else {
+    radarBtn.classList.add('active');
+    liveBtn.classList.remove('active');
+    iframe.style.display = 'none';
+    radar.classList.add('active');
+    renderRadarPins('all');
+  }
+}
+
+function toggleMapFullscreen() {
+  document.getElementById('mapStage').classList.toggle('fullscreen');
+}
+
+function renderRadarPins(filter) {
+  const box = document.getElementById('radarPinsContainer');
+  box.innerHTML = '';
+  RADAR_PINS.filter(p => filter === 'all' || p.type === filter).forEach(pin => {
+    const el = document.createElement('button');
+    el.className = `radar-pin ${pin.type}`;
+    el.style.left = pin.x + '%';
+    el.style.top = pin.y + '%';
+    el.textContent = (pin.type === 'weapon' ? '🔫 ' : pin.type === 'heist' ? '💰 ' : '🔐 ') + pin.title.split('(')[0].trim();
+    el.onclick = () => {
+      state.selectedRadarPin = pin;
+      document.getElementById('radarPinTitle').textContent = pin.title;
+      document.getElementById('radarPinDesc').textContent = pin.desc;
+    };
+    box.appendChild(el);
+  });
+}
+
+function filterRadar(type, btn) {
+  setMapMode('radar');
+  btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderRadarPins(type);
+}
+
+function saveCurrentRadarPin() {
+  if (!state.selectedRadarPin) {
+    showToast('⚠️ اختر نقطة من الرادار أولاً');
+    return;
+  }
+  if (!state.savedPins.some(p => p.id === state.selectedRadarPin.id)) {
+    state.savedPins.push(state.selectedRadarPin);
+    persist();
+    showToast('📌 تم حفظ الإحداثي في علاماتك');
+  } else {
+    showToast('ℹ️ هذه العلامة محفوظة مسبقاً');
+  }
+}
+
+// Render Outfits with Crisp Dynamic SVG Artwork
+function generateOutfitSVG(o) {
+  const [c1, c2] = o.colors || ['#ff2a85', '#00f0ff'];
+  return `
+  <svg viewBox="0 0 360 195" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="g-${o.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${c1}" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="${c2}" stop-opacity="0.88"/>
+      </linearGradient>
+    </defs>
+    <rect width="360" height="195" fill="#0c081d"/>
+    <circle cx="290" cy="45" r="70" fill="url(#g-${o.id})" opacity="0.35"/>
+    <circle cx="70" cy="160" r="85" fill="${c1}" opacity="0.22"/>
+    <path d="M145 55 L180 42 L215 55 L230 95 L208 102 L203 165 L157 165 L152 102 L130 95 Z" fill="url(#g-${o.id})" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+    <text x="180" y="112" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-weight="900" font-size="14">${o.char}</text>
+    <text x="180" y="132" text-anchor="middle" fill="#fff3a1" font-family="monospace" font-weight="700" font-size="11">${o.code || 'JJJ-VIP'}</text>
+  </svg>`;
+}
+
+function renderOutfits(filter = 'all', query = '') {
+  const grid = document.getElementById('outfitsGrid');
+  const all = [...state.customOutfits, ...OUTFITS_DATA];
+  const filtered = all.filter(o => {
+    const matchFilter = filter === 'all' || o.char === filter || o.style === filter;
+    const q = query.trim().toLowerCase();
+    const matchSearch = !q || o.name.toLowerCase().includes(q) || o.store.toLowerCase().includes(q) || o.char.includes(q) || o.pieces.some(p => p.toLowerCase().includes(q));
+    return matchFilter && matchSearch;
+  });
+
+  grid.innerHTML = filtered.map(o => {
+    const isSaved = state.savedOutfits.includes(o.id);
+    return `
+    <article class="card">
+      <div class="outfit-art">
+        ${generateOutfitSVG(o)}
+        <span class="outfit-badge">${o.char} • ${o.style}</span>
+        <span class="outfit-price">${o.price}</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-title">${o.name}</div>
+          <div class="card-meta">🏬 المتجر: ${o.store}</div>
+        </div>
+        <ul class="pieces-list">
+          ${o.pieces.map(p => `<li>${p}</li>`).join('')}
+        </ul>
+        <div class="card-actions">
+          <button class="btn-primary" onclick="copyText('${o.name} (${o.char}) — المتجر: ${o.store} | القطع: ${o.pieces.join('، ')} | السعر: ${o.price}', 'تفاصيل الطقم')">📋 نسخ الطقم</button>
+          <button class="btn-secondary ${isSaved ? 'saved' : ''}" onclick="toggleSaveOutfit('${o.id}')">${isSaved ? '✓ محفوظ' : '💾 حفظ'}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function filterOutfits(f, btn) {
+  btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderOutfits(f, document.getElementById('globalSearch').value);
+}
+
+function toggleSaveOutfit(id) {
+  if (state.savedOutfits.includes(id)) {
+    state.savedOutfits = state.savedOutfits.filter(x => x !== id);
+    showToast('🗑️ تم إزالة الطقم من الخزانة');
+  } else {
+    state.savedOutfits.push(id);
+    showToast('💾 تم حفظ الطقم في خزانتك');
+  }
+  persist();
+  renderOutfits('all', document.getElementById('globalSearch').value);
+  renderWardrobe();
+}
+
+// Arsenal
+function renderArsenal(cat = 'all', query = '') {
+  const grid = document.getElementById('arsenalGrid');
+  const q = query.trim().toLowerCase();
+  const list = ARSENAL_DATA.filter(item => {
+    const matchCat = cat === 'all' || item.cat === cat;
+    const matchQ = !q || item.name.toLowerCase().includes(q) || item.loc.toLowerCase().includes(q) || item.perk.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  grid.innerHTML = list.map(item => `
+    <article class="card">
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="hero-badge" style="margin:0;">${item.cat === 'weapon' ? '🔫 سلاح نادر' : '🏎️ مركبة أسطورية'}</span>
+        </div>
+        <div class="card-title">${item.name}</div>
+        <div class="card-meta">📍 الموقع: ${item.loc}</div>
+        <p style="font-size:0.84rem;color:var(--muted);">${item.perk}</p>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px;">
+          ${Object.entries(item.stats).map(([k, v]) => `
+            <div class="stat-bar-row">
+              <span class="stat-bar-label">${k}</span>
+              <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${v}%"></div></div>
+              <span style="font-size:0.76rem;font-weight:800;width:30px;">${v}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="card-actions">
+          <button class="btn-primary" onclick="copyText('${item.name} — الموقع: ${item.loc}', 'إحداثيات العنصر')">📍 نسخ الموقع</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function filterArsenal(cat, btn) {
+  btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderArsenal(cat, document.getElementById('globalSearch').value);
+}
+
+// Secrets & Trophies
+function renderSecretsAndTrophies(query = '') {
+  const q = query.trim().toLowerCase();
+  const sGrid = document.getElementById('secretsGrid');
+  sGrid.innerHTML = SECRETS_DATA.filter(s => !q || s.title.toLowerCase().includes(q) || s.code.toLowerCase().includes(q) || s.loc.toLowerCase().includes(q)).map(s => `
+    <div class="secret-card">
+      <div class="card-title">${s.title}</div>
+      <div class="card-meta">📍 ${s.loc}</div>
+      <p style="font-size:0.84rem;color:var(--muted);">${s.reward}</p>
+      <div class="code-pill" onclick="copyText('${s.code}', 'الكود السري')">
+        <span>${s.code}</span>
+        <span style="font-size:0.78rem;font-family:'Cairo';">📋 نسخ</span>
+      </div>
+    </div>
+  `).join('');
+
+  const tList = document.getElementById('trophiesList');
+  tList.innerHTML = TROPHIES_DATA.map(t => {
+    const done = state.trophies.includes(t.id);
+    return `
+    <div class="trophy-item ${done ? 'done' : ''}" onclick="toggleTrophy('${t.id}')">
+      <div>
+        <div style="font-weight:900;font-size:0.96rem;">${t.title}</div>
+        <div style="font-size:0.82rem;color:var(--muted);">${t.desc}</div>
+      </div>
+      <div class="check-box">${done ? '✓' : ''}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleTrophy(id) {
+  if (state.trophies.includes(id)) {
+    state.trophies = state.trophies.filter(x => x !== id);
+  } else {
+    state.trophies.push(id);
+    showToast('🏆 تم تحديث تقدم التروفيات!');
+  }
+  persist();
+  renderSecretsAndTrophies(document.getElementById('globalSearch').value);
+}
+
+// Wardrobe & Saved Pins
+function renderWardrobe() {
+  const all = [...state.customOutfits, ...OUTFITS_DATA];
+  const saved = all.filter(o => state.savedOutfits.includes(o.id));
+  const wGrid = document.getElementById('savedOutfitsGrid');
+  wGrid.innerHTML = saved.length ? saved.map(o => `
+    <article class="card">
+      <div class="card-body">
+        <div class="card-title">${o.name} (${o.char})</div>
+        <div class="card-meta">🏬 ${o.store} • ${o.price}</div>
+        <ul class="pieces-list">${o.pieces.map(p => `<li>${p}</li>`).join('')}</ul>
+        <div class="card-actions">
+          <button class="btn-secondary saved" onclick="toggleSaveOutfit('${o.id}')">🗑️ إزالة</button>
+        </div>
+      </div>
+    </article>
+  `).join('') : '<p style="color:var(--muted);">لا توجد أطقم محفوظة بعد. اضغط "حفظ" على أي طقم أو صمّم طقمك الخاص.</p>';
+
+  const pGrid = document.getElementById('savedPinsGrid');
+  pGrid.innerHTML = state.savedPins.length ? state.savedPins.map(p => `
+    <div class="secret-card">
+      <div class="card-title">${p.title}</div>
+      <p style="font-size:0.84rem;color:var(--muted);">${p.desc}</p>
+      <button class="btn-secondary" onclick="removePin('${p.id}')">🗑️ حذف العلامة</button>
+    </div>
+  `).join('') : '<p style="color:var(--muted);">لم تحفظ أي علامات من الرادار التكتيكي بعد.</p>';
+}
+
+function removePin(id) {
+  state.savedPins = state.savedPins.filter(p => p.id !== id);
+  persist();
+  renderWardrobe();
+}
+
+// Custom Outfit Builder Modal
+function openBuilderModal() {
+  document.getElementById('builderModal').classList.add('open');
+  calcCustomTotal();
+}
+function closeBuilderModal() {
+  document.getElementById('builderModal').classList.remove('open');
+}
+function calcCustomTotal() {
+  const p1 = Number(document.getElementById('customTop').value.split('|')[1]);
+  const p2 = Number(document.getElementById('customBottom').value.split('|')[1]);
+  const p3 = Number(document.getElementById('customAcc').value.split('|')[1]);
+  document.getElementById('customTotalDisplay').textContent = '$' + (p1 + p2 + p3).toLocaleString();
+}
+function saveCustomOutfit() {
+  const name = document.getElementById('customName').value.trim() || 'طقم JJJ المخصص';
+  const char = document.getElementById('customChar').value;
+  const [tName, p1] = document.getElementById('customTop').value.split('|');
+  const [bName, p2] = document.getElementById('customBottom').value.split('|');
+  const [aName, p3] = document.getElementById('customAcc').value.split('|');
+  const total = '$' + (Number(p1) + Number(p2) + Number(p3)).toLocaleString();
+  const newId = 'custom-' + Date.now();
+  state.customOutfits.unshift({
+    id: newId, name, char, style: 'مخصص', store: 'تنسيق JJJ الخاص', price: total,
+    colors: ['#ff2a85', '#00f0ff'], pieces: [tName, bName, aName], code: 'JJJ-CUSTOM'
+  });
+  state.savedOutfits.push(newId);
+  persist();
+  renderOutfits();
+  closeBuilderModal();
+  switchTab('outfits');
+  showToast('✨ تم إنشاء وحفظ طقمك المخصص!');
+}
+
+// Global Search & Counters
+function handleGlobalSearch(val) {
+  renderOutfits('all', val);
+  renderArsenal('all', val);
+  renderSecretsAndTrophies(val);
+}
+
+function updateCounters() {
+  const pct = Math.round((state.trophies.length / TROPHIES_DATA.length) * 100);
+  document.getElementById('headerProgress').textContent = pct + '%';
+  document.getElementById('trophyProgressText').textContent = `${state.trophies.length} / ${TROPHIES_DATA.length}`;
+  const totalSaved = state.savedOutfits.length + state.savedPins.length;
+  document.getElementById('savedCountBadge').textContent = totalSaved;
+  document.getElementById('wardrobeStat').textContent = totalSaved;
+}
+
+function sharePlatform() {
+  const url = window.location.href;
+  if (navigator.share) {
+    navigator.share({ title: 'JJJ — بوابة ليونيدا GTA 6', text: 'خريطة ليونيدا، أطقم جيسون ولوسيا، وأكواد الأسرار — تطوير JJJ', url });
+  } else {
+    copyText(url, 'رابط المنصة');
+  }
+}
+
+// Initialize App
+renderOutfits();
+renderArsenal();
+renderSecretsAndTrophies();
+updateCounters();
+</script>
+</body>
+</html>
